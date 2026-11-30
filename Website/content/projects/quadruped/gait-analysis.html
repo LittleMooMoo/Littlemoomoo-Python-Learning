@@ -1,0 +1,7 @@
+<p>I wrote MATLAB scripts to inspect the robot’s recorded motion signals: body angular velocity, orientation, acceleration, and estimated body velocity. Plotting them together makes it easier to locate changes in a run and decide what to investigate next.</p>
+<figure style="margin-top:24px">
+  <div class="evidence-image full-evidence"><button class="image-button" data-lightbox data-caption="My MATLAB export of the three body-frame gyro channels from a saved controller run. Larger oscillations appear toward the end of the capture." aria-label="Enlarge the body angular-velocity plot"><img src="/assets/evidence/gait-body-gyro.webp" alt="MATLAB plot of three body-frame angular-velocity channels against time, with larger oscillations after about twelve seconds." loading="lazy" decoding="async"><span class="zoom">View larger</span></button></div>
+  <figcaption class="figure-caption">Body angular velocity from the saved run. The change near 12 seconds is visible in the trace; identifying its cause needs the run context.</figcaption>
+</figure>
+<p style="margin-top:24px">The saved capture contains 3,314 rows over about 16.6 seconds. The velocity traces are estimator outputs; I use them alongside the sensor channels to investigate the run.</p>
+<div class="actions"><a class="line-link" href="/projects/quadruped/gait-analysis/">Explore the telemetry plots and MATLAB code</a></div>

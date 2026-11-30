@@ -1,0 +1,17 @@
+<p>In my <code>MooMOokinematic</code> workbench, I put the geometry into MATLAB functions for FK, IK, and the Jacobian. The symbolic script multiplies the hip, thigh, and shank transforms, then constructs each Jacobian column from the joint axis and its distance to the foot.</p>
+<div class="code-panel"><div class="code-header">forwardJacobian.m · selected lines</div><pre><code>hip_axis0 = R_0 * hip_axis1;
+thigh_axis0 = R_hip * thigh_axis2;
+shank_axis0 = R_hip*R_thigh*shank_axix3;
+
+J1 = cross(hip_axis0, foot_pos-d00);
+J2 = cross(thigh_axis0,foot_pos-thigh_joint_pos0);
+J3 = cross(shank_axis0,foot_pos-shank_joint_pos0);
+
+Jacobian = [J1,J2,J3];</code></pre></div>
+<p>The folder also keeps <code>old_FK.m</code>, <code>old_IK.m</code>, and <code>old_Jacobian.m</code>. The old and newer functions use different positive hip and knee directions. <code>kinematicComparison.m</code> compares their joint increments under cycloidal foot commands, so the angle conventions have to be reconciled before interpreting a difference.</p>
+<figure style="margin-top:30px">
+  <div class="evidence-image full-evidence"><button class="image-button" data-lightbox data-caption="Excerpt from page 2 of my saved MATLAB symbolic export, showing the cross-product construction and printed FK and Jacobian expressions. This export uses a different knee/link parameterization from the current .m file." aria-label="Enlarge the saved MATLAB symbolic derivation"><img src="/assets/evidence/matlab-symbolic-jacobian.webp" alt="Saved MATLAB PDF excerpt with cross-product code, a forward-kinematics vector and the symbolic Jacobian matrix." loading="lazy" decoding="async"><span class="zoom">View larger</span></button></div>
+  <figcaption class="figure-caption">A saved MATLAB derivation export. Its knee/link parameterization differs from the current script, so I keep the export and source snapshot distinct.</figcaption>
+  <div class="note-download"><a class="line-link" href="/documents/analysis/Symbolic_FK_Jacobian.pdf#page=2" target="_blank" rel="noopener noreferrer">Open the original MATLAB PDF · page 2</a></div>
+</figure>
+<div class="source-links"><a class="line-link" href="/documents/analysis/forwardJacobian.m" download>Download forwardJacobian.m</a><a class="line-link" href="/documents/analysis/Symbolic_FK_IK_Jacobian.m" download>Download the current symbolic script</a><a class="line-link" href="/projects/simulation-control/kinematics/">Follow the handwritten derivation history</a></div>

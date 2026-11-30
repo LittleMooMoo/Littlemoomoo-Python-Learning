@@ -1,0 +1,66 @@
+<div class="wrap">
+  <header class="page-heading">
+    <div class="breadcrumbs"><a href="/projects/quadruped/">Modular quadruped</a><span>/</span><span>Engineering detail</span></div>
+    <span class="eyebrow">GAIT &amp; STATE ESTIMATION</span>
+    <h1>Reading a<br>robot’s motion.</h1>
+    <p class="lede">My MATLAB analysis of a saved controller run: angular velocity, acceleration, and estimated body velocity.</p>
+  </header>
+  <div class="project-layout">
+    <aside class="project-toc"><p>ON THIS PAGE</p><a href="#capture">The saved capture</a><a href="#rotation">Body rotation</a><a href="#velocity">Estimated body velocity</a><a href="#acceleration">Acceleration signals</a><a href="#script">How I automated the plots</a></aside>
+    <article class="project-body">
+      <section id="capture">
+        <h2>Start with the recorded signals</h2>
+        <p>I wrote <code>RobotDataAnalysis1.m</code> to inspect body-state signals from a controller run. The analysis folder contains an 80-column selection in <code>data.csv</code> and the 349-column <code>v6_force_02.csv</code> capture. All 80 selected columns match the full capture row for row.</p>
+        <div class="metrics-grid"><div><strong>3,314</strong><span>recorded rows</span></div><div><strong>16.6 s</strong><span>capture duration, rounded</span></div><div><strong>5 ms</strong><span>median interval between recorded timestamps</span></div></div>
+        <p class="evidence-note">The plots below are saved MATLAB exports from this capture. The timestamp spacing describes the recording, rather than a guaranteed control-loop rate.</p>
+        <p>The telemetry capture and the locomotion video are separate examples; they have not been matched to the same test.</p>
+      </section>
+      <section id="rotation">
+        <h2>Inspect body angular motion</h2>
+        <p>The gyro plot separates the three body-frame angular-velocity components in rad/s. It shows a quieter interval followed by larger oscillations near 12 seconds. That change gives me a time window to examine alongside the other signals; the plot by itself does not identify a cause.</p>
+        <figure>
+          <div class="evidence-image full-evidence"><button class="image-button" data-lightbox data-caption="Original MATLAB export: body-frame gyro X, Y and Z in rad/s against the saved run time." aria-label="Enlarge the three-axis body gyro plot"><img src="/assets/evidence/gait-body-gyro.webp" alt="Three-axis body gyro plot with larger oscillations toward the end of the saved run." loading="lazy" decoding="async"><span class="zoom">View larger</span></button></div>
+          <figcaption class="figure-caption">Body-frame gyro channels from my MATLAB analysis.</figcaption>
+        </figure>
+      </section>
+      <section id="velocity">
+        <h2>Keep estimates separate from measurements</h2>
+        <p>The filtered body-velocity plot uses the logged world-frame X, Y, and Z estimates, in m/s. I inspect these traces alongside the gyro and acceleration channels when looking at estimator behavior. There is no independent velocity reference in this comparison, so it does not measure velocity-estimation accuracy.</p>
+        <figure>
+          <div class="evidence-image full-evidence"><button class="image-button" data-lightbox data-caption="Original MATLAB export: filtered world-frame body-velocity estimates, not an independent motion-capture measurement." aria-label="Enlarge the estimated body-velocity plot"><img src="/assets/evidence/gait-filtered-body-velocity.webp" alt="Filtered world-frame X, Y and Z body-velocity estimates plotted against time." loading="lazy" decoding="async"><span class="zoom">View larger</span></button></div>
+          <figcaption class="figure-caption">Filtered body velocity: three estimated components in the world frame.</figcaption>
+        </figure>
+      </section>
+      <section id="acceleration">
+        <h2>Compare the acceleration channels</h2>
+        <p>I exported both the measured world-frame acceleration fields and the filtered body-acceleration fields. Viewing them over the same run helps locate transients and compare signal shape. The two exports use different vertical scales, so visual amplitude alone is not a quantitative filter comparison.</p>
+        <div class="evidence-grid">
+          <figure>
+            <div class="evidence-image"><button class="image-button" data-lightbox data-caption="Original MATLAB export of the logged measured world-frame acceleration fields, in m/s²." aria-label="Enlarge the measured-acceleration plot"><img src="/assets/evidence/gait-measured-acceleration.webp" alt="Three logged measured world-frame acceleration components against time, in metres per second squared." loading="lazy" decoding="async"><span class="zoom">View larger</span></button></div>
+            <figcaption class="figure-caption">Logged measured acceleration fields, expressed in the world frame.</figcaption>
+          </figure>
+          <figure>
+            <div class="evidence-image"><button class="image-button" data-lightbox data-caption="Original MATLAB export of the logged filtered body-acceleration fields in the world frame, in m/s²." aria-label="Enlarge the filtered-acceleration plot"><img src="/assets/evidence/gait-filtered-acceleration.webp" alt="Three filtered body-acceleration components in the world frame against time." loading="lazy" decoding="async"><span class="zoom">View larger</span></button></div>
+            <figcaption class="figure-caption">Filtered acceleration fields from the same saved run.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="script">
+        <h2>Turn repeated plotting into a script</h2>
+        <p>I started by plotting the velocity channels individually. For the other signals, I used a field-name list and dynamic struct access to collect the data, then loops to apply titles, units, and file names. That let me export the component plots and grouped plots without repeating each command by hand.</p>
+        <div class="code-panel"><div class="code-header">RobotDataAnalysis1.m · selected lines</div><pre><code>for i = 1:length(selected_fields)
+    body_data{i} = data.(selected_fields{i});
+end
+
+% Inside the component-plot loop:
+plot(data.time_s,body_data{i},color(j),'LineWidth',1.5);
+title(sprintf("%s vs Time",plot_names{i}));
+xlabel("Time [sec]");
+ylabel(sprintf("%s [%s]",plot_names{i},plot_units{i}));
+exportgraphics(current_plot,sprintf("%s.png",selected_fields{i}));</code></pre></div>
+        <p>The original script and published code export are available below. The script expects <code>robotdata.mat</code> in its working folder; downloading the script alone is not a complete analysis environment.</p>
+        <div class="source-links"><a class="line-link" href="/documents/analysis/RobotDataAnalysis1.m" download>Download the MATLAB script</a><a class="line-link" href="/documents/analysis/gait-telemetry.csv" download>Download the selected CSV data</a><a class="line-link" href="/documents/analysis/RobotDataAnalysis1.pdf" target="_blank" rel="noopener noreferrer">Read the original code PDF</a><a class="line-link" href="/projects/quadruped/#locomotion">Watch the separate locomotion test</a></div>
+      </section>
+    </article>
+  </div>
+</div>

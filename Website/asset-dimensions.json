@@ -194,5 +194,41 @@
   "evidence/quadruped-osqp-locomotion-poster.webp": [
     720,
     1280
+  ],
+  "evidence/quadruped-open-electronics.webp": [
+    1800,
+    1350
+  ],
+  "evidence/quadruped-assembled-hardware.webp": [
+    1800,
+    1350
+  ],
+  "evidence/quadruped-electronics-carrier.webp": [
+    1350,
+    1800
+  ],
+  "evidence/quadruped-printed-structure-weigh-in.webp": [
+    1350,
+    1800
+  ],
+  "evidence/gait-body-gyro.webp": [
+    1375,
+    902
+  ],
+  "evidence/gait-filtered-body-velocity.webp": [
+    1375,
+    900
+  ],
+  "evidence/gait-measured-acceleration.webp": [
+    1376,
+    901
+  ],
+  "evidence/gait-filtered-acceleration.webp": [
+    1364,
+    901
+  ],
+  "evidence/matlab-symbolic-jacobian.webp": [
+    1120,
+    900
   ]
 }

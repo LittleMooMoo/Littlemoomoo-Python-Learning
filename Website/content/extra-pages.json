@@ -1,5 +1,12 @@
 [
   {
+    "path": "/projects/quadruped/gait-analysis/",
+    "title": "Gait telemetry and MATLAB analysis",
+    "description": "Jiale Jiang’s MATLAB plots and source code for a saved quadruped controller run: angular velocity, acceleration, and estimated body velocity.",
+    "file": "pages/projects-quadruped-gait-analysis.html",
+    "active": "projects"
+  },
+  {
     "path": "/projects/simulation-control/kinematics/",
     "title": "FK, IK & Jacobian: a derivation history",
     "description": "Follow Jiale Jiang’s FK, IK, and Jacobian derivations, from handwritten geometry to C++ equations and numerical checks.",

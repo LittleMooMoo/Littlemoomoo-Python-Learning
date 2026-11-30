@@ -42,8 +42,13 @@
       },
       {
         "id": "integration",
-        "title": "Testing one leg at a time",
+        "title": "Electronics and staged leg tests",
         "file": "projects/quadruped/integration.html"
+      },
+      {
+        "id": "gait-analysis",
+        "title": "Reading a gait-controller log",
+        "file": "projects/quadruped/gait-analysis.html"
       },
       {
         "id": "status",
@@ -198,6 +203,11 @@
         "id": "notes",
         "title": "From sketches to a Jacobian",
         "file": "projects/simulation-control/notes.html"
+      },
+      {
+        "id": "matlab-workbench",
+        "title": "Putting the derivation into MATLAB",
+        "file": "projects/simulation-control/matlab-workbench.html"
       },
       {
         "id": "orientation",

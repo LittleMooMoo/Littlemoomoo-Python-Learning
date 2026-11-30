@@ -70,3 +70,9 @@ The older ChatGPT-hosted copy is updated separately. Use GitHub Pages as the ong
 ## Evidence and technical status
 
 The rejected turquoise quadruped image is removed from source content and the public assets. The validator rejects that filename if it is accidentally reintroduced. Each handwritten preview is paired with its original PDF and page number. Team CAD, commercial development boards, reference architectures, exploratory measurements, saved numerical results, and unfinished hardware work are identified in their context.
+
+## Added hardware and analysis content
+
+The quadruped’s assembled photo is in `content/projects/quadruped/overview.html`. Its printed-part photos are in `hardware.html`; the open-body and electronics-carrier photos are in `integration.html`. The visual editor lists these as project sections. Select the section, click its caption or text to edit, and use the existing image upload controls to add another picture.
+
+The gait-analysis overview is in `content/projects/quadruped/gait-analysis.html`. Its separate detail page is `content/pages/projects-quadruped-gait-analysis.html`, registered in `content/extra-pages.json`. The MATLAB Jacobian section is `content/projects/simulation-control/matlab-workbench.html`. Select these pages or sections in the editor to change their wording and figures. Original PDF exports, selected MATLAB scripts, and the selected telemetry CSV are intentionally published under `public/documents/analysis/`. The raw Discord archive and its private source metadata are kept outside this repository.
