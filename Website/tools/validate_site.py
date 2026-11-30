@@ -16,7 +16,7 @@ class Inspect(HTMLParser):
         if 'id' in a:self.ids.add(a['id'])
         if tag=='h1':self.h1+=1
         if tag=='title':self.title+=1
-        for key in ('href','src'):
+        for key in ('href','src','poster'):
             if a.get(key):self.links.append(a[key])
         if tag=='img' and a.get('src'):self.images.append(a)
 

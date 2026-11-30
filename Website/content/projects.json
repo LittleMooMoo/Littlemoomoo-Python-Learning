@@ -21,6 +21,11 @@
         "file": "projects/quadruped/overview.html"
       },
       {
+        "id": "locomotion",
+        "title": "Locomotion with OSQP",
+        "file": "projects/quadruped/locomotion.html"
+      },
+      {
         "id": "cad-history",
         "title": "How the CAD evolved",
         "file": "projects/quadruped/cad-history.html"

@@ -50,7 +50,7 @@ def rewrite_site_urls(document):
     document = re.sub(r'<img\b[^>]*>', dimensions, document)
     if not BASE_PATH:
         return document
-    return re.sub(r'''\b(href|src)=(["'])(/(?!/)[^"']*)\2''',
+    return re.sub(r'''\b(href|src|poster)=(["'])(/(?!/)[^"']*)\2''',
                   lambda match: match[1] + '=' + match[2] + site_path(match[3]) + match[2],
                   document)
 

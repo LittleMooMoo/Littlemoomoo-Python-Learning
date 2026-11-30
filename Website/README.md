@@ -28,6 +28,7 @@ Close the terminal when you finish editing. The public website stays online. The
 | `content/evidence.json` | Handwritten preview-to-original-PDF records and excluded media. |
 | `public/assets/notes/` | Full-page handwritten previews. |
 | `public/assets/evidence/` | Selected CAD revisions and physical component photographs. |
+| `public/videos/` | Browser-compatible project videos, including the quadruped OSQP locomotion test. |
 | `public/assets/uploads/` | Pictures added through the editor. |
 | `public/documents/uploads/` | Original PDFs added through the editor. |
 | `dist/assets/site.css` and `site.js` | The shared visual style and browser interactions. |
@@ -38,6 +39,8 @@ Do not edit generated `dist/*.html` files: rebuilding replaces them. Original en
 Home source contains a `<!--PROJECT_CARDS-->` marker. The builder uses it to insert the current project summaries. Change those summaries through Project settings.
 
 The résumé page uses the concise selection in `content/pages/resume.html`. Its **Download résumé (PDF)** button serves `public/documents/Jiale_Jiang_Robotics_Resume2027_Concise.pdf`. To update it later, replace that PDF and edit the Résumé page to match, then save, preview, and publish. The builder copies the PDF into the public website without changing its contents.
+
+The quadruped's **Locomotion with OSQP** section is editable in `content/projects/quadruped/locomotion.html`. Its video is `public/videos/quadruped-osqp-locomotion.mp4`; its preview image is `public/assets/evidence/quadruped-osqp-locomotion-poster.webp`. Keep uploaded videos in MP4 with H.264 video and AAC audio for browser playback. The player has playback controls, does not autoplay, and requests metadata up front.
 
 ## Preview or build from a terminal
 
